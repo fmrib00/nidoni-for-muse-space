@@ -1,0 +1,16 @@
+拾间
+© 2026 美好製造有限公司 (WonderAgent), https://wonderagent.tw/
+Created by Andy · https://x.com/fmrib00
+
+The basic program of the room is licensed under the Apache License, Version 2.0
+(see LICENSE). That licence does not cover, and gives no rights to:
+
+- the parts that read extension packs and check their signatures (see LICENSE-CLOSED.md);
+- the art, including the look of the cat and the dog (see LICENSE-ART.md);
+- the names 拾间, 拾間 and WonderAgent, the product's English name, and its
+  logos, beyond what is needed to say where the work comes from
+  (Apache License 2.0, section 6);
+- the works of others listed in THIRD-PARTY.md, which keep their own licences.
+
+Files built from several of these parts, such as page.js and room.js, keep the
+licence of each part.

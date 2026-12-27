@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+*.zip
+*.pem
+.env*
+.DS_Store
+__pycache__/
+
+*.news.json

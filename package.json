@@ -1,0 +1,12 @@
+{
+  "name": "shijian-room",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN NOTICE",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/test.mjs",
+    "pack": "python3 -I tools/pack.py room.zip"
+  },
+  "devDependencies": { "esbuild": "^0.28.2" }
+}

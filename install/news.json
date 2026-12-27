@@ -1,0 +1,15 @@
+{
+ "format": 1,
+ "version": "0.16.7",
+ "say": {
+  "hans": [
+   "第一个公开的版本。"
+  ],
+  "hant": [
+   "第一個公開的版本。"
+  ],
+  "en": [
+   "The first public version."
+  ]
+ }
+}
