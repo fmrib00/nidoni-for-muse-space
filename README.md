@@ -2,9 +2,21 @@ English · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md
 
 # Nidoni · 拾间
 
-A small room of your own for Muse Space, with a kitten or a puppy in it that gets things done.
+**A beautiful space of your own, inside your Muse.**
 
-Drop in a sentence, a task, a link or a photo. Your pet catches it and puts it where it belongs: photos on the wall, notes on the board, things to do in the box on the desk. The one doing the real work is your own Muse.
+![The Jiangnan Study at night, with a kitten on the rug](pictures/room.jpg)
+
+A small 3D room with a kitten or a puppy in it. Drop things in, and your pet puts them away. Nidoni, from *nido*, Italian for nest.
+
+- **Built in 3D, and yours.** Every wall, lamp and piece of furniture is modelled in 3D. Sun by day, lamps at night. Switch the whole room between Jiangnan Study, Butter Flat and Space Pod, move the furniture, add ornaments.
+- **It tidies up.** Photos go on the wall, up to 6, and older ones move to the cabinet. Notes go on the board. Photograph a bill, check what was read, and it goes in the to-do box with its date.
+- **It holds a lot.** Files, recordings and videos go in the cabinet, sorted and searchable. The space comes from Muse; ours showed about 150 GB free, yours may differ.
+- **It has books to read.** A selection of Aesop and Shakespeare's sonnets, and in Chinese the Analects, Tang and Song poems and English words. One page a day.
+- **It remembers you.** Your pet goes out once a day. Now and then it comes back with a photo in its mouth, or a note, that you put in at least a week ago.
+
+Free, no ads. Your things stay in your own Muse space.
+
+![Three styles, by day and by night](pictures/styles.jpg)
 
 **Install it**: say this to your Muse:
 
@@ -33,6 +45,8 @@ Every file is checked before anything is installed. If the package is damaged or
 - If you cannot download it, tell the user and ask them to hand you the file.
 
 ## In the room
+<img src="pictures/photo.jpg" width="420" alt="The kitten with an old photo in its mouth (a demo photo)">
+
 - **Photo wall**: holds 6 photos, each shown whole, never cropped. A new one moves the oldest to Pictures in the storage cabinet. None are lost, and any can go back up. You can choose several at once. The room keeps a smaller copy, so keep your originals.
 - **Noteboard, to-do box**: one tap to open. You can hand a task to your pet. It looks things up, makes lists and drafts messages. Anything that sends, pays or books is only prepared, and waits for your yes.
 - **Bookshelf**: a selection of Aesop and Shakespeare's sonnets, and in Chinese the Tang and Song poems, the Analects and English words. One page a day. The books are chosen by us.
