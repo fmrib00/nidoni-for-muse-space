@@ -4,22 +4,35 @@ English · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md
 
 **A beautiful space of your own, inside your Muse.**
 
-![The Jiangnan Study at night, with a kitten on the rug](pictures/room.jpg)
+![Two rooms: on the left the Jiangnan Study at night, on the right the Butter Flat next door with its work board](pictures/two-rooms.jpg)
 
-A small 3D room with a kitten or a puppy in it. Drop things in, and your pet puts them away. Nidoni, from *nido*, Italian for nest.
+A small 3D home with a kitten or a puppy in it. **You can have two rooms now.** Drop things in, and your pet puts them away. Nidoni, from *nido*, Italian for nest.
+
+**New in this version** (0.17.1)
+
+- **Two rooms.** Add a second one next door, with its own name, style and furniture. Your pet goes with you, and tasks, notes, books and files are in both.
+- **Make your own.** Say “a little elephant that sprays water” and your Muse draws you a new pet. Furniture, ornaments and whole styles work the same way.
+- **A work board.** On the wall of the second room: what your Muse is doing and what comes next. Off until you connect it.
+- **Real weather.** Choose a city. When it rains there, it rains outside your window.
+- **On your home screen.** See the room, the weather and what is due today without opening anything.
+- **A free shop.** The styles, furniture, pets and books at [shop.wonderagent.tw](https://shop.wonderagent.tw/en/) all cost nothing.
+- **A wishing well.** Write down a function you would like, and it is mailed to us.
+
+![A rabbit, a stool and a mint style made with the room; rain outside the window; the home screen widget with sample content](pictures/new.jpg)
+
+![Three styles from the free shop: Lantern Night, Matcha House and Mars Outpost](pictures/shop.jpg)
+
+**What it always did**
 
 - **Built in 3D, and yours.** Every wall, lamp and piece of furniture is modelled in 3D. Sun by day, lamps at night. Switch the whole room between Jiangnan Study, Butter Flat and Space Pod, move the furniture, add ornaments.
-- **You can make your own.** Say “a little elephant that sprays water” and your Muse draws you a new pet. Furniture, ornaments and whole styles work the same way.
 - **It tidies up.** Photos go on the wall, up to 6, and older ones move to the cabinet. Notes go on the board. Photograph a bill, check what was read, and it goes in the to-do box with its date.
 - **It holds a lot.** Files, recordings and videos go in the cabinet, sorted and searchable. The space comes from Muse; ours showed about 150 GB free, yours may differ.
 - **It has books to read.** A selection of Aesop and Shakespeare's sonnets, and in Chinese the Analects, Tang and Song poems and English words. One page a day.
 - **It remembers you.** Your pet goes out once a day. Now and then it comes back with a photo in its mouth, or a note, that you put in at least a week ago.
 
-Free, no ads. Your things stay in your own Muse space.
-
-![Left: a style, a rabbit and a stool made with the room. Right: the second room with its work board](pictures/make.jpg)
-
 ![Three styles, by day and by night](pictures/styles.jpg)
+
+Free, no ads. Your things stay in your own Muse space.
 
 **Install it**: say this to your Muse:
 
@@ -50,18 +63,19 @@ Every file is checked before anything is installed. If the package is damaged or
 ## In the room
 <img src="pictures/photo.jpg" width="420" alt="The kitten with an old photo in its mouth (a demo photo)">
 
-- **Make your own**: tap Make in the menu and say what you want. Your Muse draws a pet, furniture, an ornament or a whole style; look at it first and keep it if you like it. You can also set the colours of the kitten's or puppy's coat, or take them from a photo. Making uses a little of your Muse allowance. To write a design yourself, see [MAKING.md](MAKING.md).
 - **Two rooms**: add a second one next door, with its own style and furniture. Your pet goes with you, and tasks, notes, books and files are in both.
+- **Make your own**: tap Make in the menu and say what you want. Your Muse draws a pet, furniture, an ornament or a whole style; look at it first and keep it if you like it. You can also set the colours of the kitten's or puppy's coat, or take them from a photo. Making uses a little of your Muse allowance. To write a design yourself, see [MAKING.md](MAKING.md).
+- **Work board**: the second room has a board that shows what your Muse is running, what comes next, what it finished, and how much of the allowance is used. Off until you connect it, read only.
+- **Weather**: choose a city and the view outside the window follows its weather. When rain is coming, the pet tells you to take an umbrella.
+- **Home screen**: put the room on your phone as a widget: its picture, the weather and what is due today.
+- **Free shop**: the styles, furniture, pets and books at [shop.wonderagent.tw](https://shop.wonderagent.tw/en/) cost nothing. Tap Free shop in the menu to open it. Paste the redeem code into the box above the menu and tap Redeem.
+- **Wishing well**: write down a function you would like, and it is mailed to us. The first time you tap Send, it looks as if nothing happens, because Muse holds the wish until you approve it. Approve it in your main Muse chat and it goes out; no need to send it again.
 - **Photo wall**: holds 6 photos, each shown whole, never cropped. A new one moves the oldest to Pictures in the storage cabinet. None are lost, and any can go back up. You can choose several at once. The room keeps a smaller copy, so keep your originals.
 - **Noteboard, to-do box**: one tap to open. You can hand a task to your pet. It looks things up, makes lists and drafts messages. Anything that sends, pays or books is only prepared, and waits for your yes.
 - **Bookshelf**: a selection of Aesop and Shakespeare's sonnets, and in Chinese the Tang and Song poems, the Analects and English words. One page a day. The books are chosen by us.
 - **Photo to to-do**: photograph a bill, an invitation or a ticket. Your Muse reads the name, date, amount and place, you check them, and it goes into the to-do box with the photo.
 - **Phone reminders**: off until you turn them on. Once a day your Muse sends what is due soon to your phone, and nothing when nothing is due.
 - **Morning letter**: off until you turn it on. Each morning a letter lies by the door: today and tomorrow, what is still open, the page a book opens at, and now and then an old note of yours. The room writes it itself.
-- **Work board**: the second room has a board that shows what your Muse is running, what comes next, what it finished, and how much of the allowance is used. Off until you connect it, read only.
-- **Weather**: choose a city and the view outside the window follows its weather. When rain is coming, the pet tells you to take an umbrella.
-- **Home screen**: put the room on your phone as a widget: its picture, the weather and what is due today.
-- **Wishing well**: write down a function you would like, and it is mailed to us. The first time you tap Send, it looks as if nothing happens, because Muse holds the wish until you approve it. Approve it in your main Muse chat and it goes out; no need to send it again.
 - **Calendar**: if you connect it in the to-do box, your Muse reads the next 14 days of your phone's calendar and they stand beside your to-dos. Off until you turn it on, read only, and cleared when you disconnect.
 - **Files**: the low cabinet takes any file, up to 500 MB each. It sorts them into pictures, documents, videos, audio and other, and you can search the names, preview and download. What you take out is kept for 30 days. Files are not part of the room's backup, so keep another copy of anything important.
 - **The pet**: choose a kitten or a puppy when you move in, and change your mind whenever you like. Tap the floor and it walks there. Tap or stroke it, throw the ball (a kitten pounces, a puppy brings it back), tap the bowl to feed it. Press and hold it to ask for help. Missing a few days costs nothing. As affection grows it brings you presents.
@@ -69,7 +83,6 @@ Every file is checked before anything is installed. If the package is damaged or
 - **Arrange**: press and hold furniture, photos or ornaments to move them, nothing to open first; change the wall colour, put your own view outside the window. Everything stays where it is when you change style.
 - **Three languages**: English, Simplified Chinese and Traditional Chinese (Taiwan). It follows your device, and you can change it at the bottom of the menu. What you write is never translated.
 - **Three styles**: Jiangnan Study, Butter Flat, Space Pod, by day and by night. A fourth, the Treetop Nest, has to be earned together with your pet.
-- **Free shop**: the styles, furniture, pets and books at [shop.wonderagent.tw](https://shop.wonderagent.tw/en/) cost nothing. Tap Free shop in the menu to open it. Paste the redeem code into the box above the menu and tap Redeem.
 - **Skills**: your pet can learn new things without an update of the room. A skill that uses your Muse allowance is off until you turn it on.
 - **Picture and sound**: the whole screen is the room, and the little house in the corner opens the menu. Pinch to zoom, double tap furniture to look closely. Music and pet sounds can be turned off separately.
 - **Backup**: tell your Muse "back up my room" and it gives you a file you can restore from.
