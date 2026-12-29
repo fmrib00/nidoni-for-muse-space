@@ -5,6 +5,8 @@ const GIFTS = [{ at: 10, level: '认识了', name: '猫耳小花盆', piece: 'lo
 /* 同一件东西最多摆几件，要改数字只改这里。小摆设 few 件；纪念品（礼物、出门捡到的、门牌）、放在地上的家具、挂墙的、和 one 里列的，各一件；整间房一共 all 件。旧房间里已经多摆的不动，只是不能再加 */
 const MOST = { few: 3, all: 40, one: ['free/globe', 'free/fish', 'free/radio', 'free/horse', 'free/clock'], soft: ['free/cushion'], keep: ['love', 'finds', 'doorplate'] };
 const mostOf = (piece, on) => MOST.soft.includes(piece) ? MOST.few : MOST.keep.includes(piece.split('/')[0]) || MOST.one.includes(piece) || on === 'floor' || on === 'wall' ? 1 : MOST.few;
+/* 一共几间房。第一间就是原来那一间，存法不变；后面每间另存一份 */
+const HOMES = 2;
 const LEVELS = [[0, '初见'], ...GIFTS.map(g => [g.at, g.level])];
 const PLACES = ['wall', 'board', 'box'];
 
@@ -102,6 +104,8 @@ function cleanCode(v) {
   if (t.length !== 12 || [...t].some(c => !A.includes(c)) || A[[...t.slice(0, 11)].reduce((a, c, i) => a + A.indexOf(c) * (2 * i + 3), 0) % 32] !== t[11]) return '';
   return `SJ-${t.slice(0, 4)}-${t.slice(4, 8)}-${t.slice(8)}`;
 }
+/* “丢进来”的框里，整段话就是一个兑换码才算：SJ 开头加 12 个字，大小写、空格、横线、全角都不计较。返回照原样写的码，不是码就返回空 */
+const codeIn = v => { const t = String(v).normalize('NFKC').trim(); return /^SJ(?:[\s\-\u2010-\u2015_.]*[0-9A-Z]){12}$/i.test(t) ? t : ''; };
 const OWN = ['jiangnan', 'butter', 'capsule', 'nest'];
 /* 出门：宠物一天最多出去一次。几点走、走多久由日期和房间号算出来，页面不用一直开着。
    带回来的只从房间里找：七天以前的照片或便签，没捡过的小收藏；都没有，或者被提早叫回来，就讲个故事、笑话，或背一首诗 */
@@ -143,3 +147,27 @@ function wallAdd(now, id, pinned) {
   const l = [...now.filter(i => i !== id), id]; while (l.length > WALL) { const k = l.findIndex(i => i !== id && !pinned.includes(i)); l.splice(k < 0 ? 0 : k, 1); } return l;
 }
 const isOld = (i, day) => !i.gone && !i.done && !i.url && i.to !== 'box' && !!i.at && i.at <= addDays(day, -7);
+/* 用户自己做的东西：一张零件单，只有数字、颜色和名字，没有程序。服务器收的时候检查一次，页面照着搭。
+   尺寸不合适的自己缩小、放正，用户不用管；写错的、散开的才退回去，说明哪里要改 */
+const MADE = { most: 40, parts: 60, tries: 2, shapes: ['box', 'round', 'ball', 'stick', 'dome', 'cone', 'ring'], big: { floor: [3.2, 3.6, 2.6], top: [1.1, 1.3, 1.1], wall: [2.6, 2, .7] } };
+const boxOf = p => {
+  const [a, b, c] = (p.tilt || [0, 0, 0]).map(t => t * Math.PI / 180), [A, B, C, D, E, F] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b), Math.cos(c), Math.sin(c)], s = p.shape === 'stick' ? [Math.max(p.size[0], p.size[2]) * 2, p.size[1], Math.max(p.size[0], p.size[2]) * 2] : p.size, h = s.map(x => x / 2), up = p.shape === 'dome' ? h[1] : 0;
+  const m = [[C * E, -C * F, D], [A * F + B * E * D, A * E - B * F * D, -B * C], [B * F - A * E * D, B * E + A * F * D, A * C]], mid = m.map((r, i) => p.at[i] + r[1] * up), ext = m.map(r => Math.abs(r[0]) * h[0] + Math.abs(r[1]) * h[1] + Math.abs(r[2]) * h[2]);
+  return [mid.map((x, i) => x - ext[i]), mid.map((x, i) => x + ext[i])];
+};
+function checkMade(r, last) {
+  const why = [], num = (x, lo, hi) => Number.isFinite(x) && x >= lo && x <= hi, name = String(r?.name ?? '').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').trim().slice(0, 24), on = ['floor', 'top', 'wall'].includes(r?.on) ? r.on : '', list = Array.isArray(r?.parts) ? r.parts : [];
+  if (!name) why.push('name is empty'); if (!on) why.push('on must be "floor", "top" or "wall"'); if (!list.length || list.length > MADE.parts) why.push(`parts must hold 1 to ${MADE.parts} parts`);
+  const parts = list.slice(0, MADE.parts).map((p, i) => {
+    const bad = t => { why.push(`part ${i}: ${t}`); }, three = (v, lo, hi) => Array.isArray(v) && v.length === 3 && v.every(x => num(x, lo, hi)); if (!MADE.shapes.includes(p?.shape)) bad('shape must be one of ' + MADE.shapes.join(', ')); if (!three(p?.size, .005, 8)) bad('size must be three numbers from 0.005 to 8'); if (!three(p?.at, -8, 8)) bad('at must be three numbers from -8 to 8'); if (!/^#[0-9a-f]{6}$/i.test(p?.color)) bad('color must look like "#aabbcc"'); if (p?.tilt !== undefined && !three(p.tilt, -360, 360)) bad('tilt must be three angles in degrees');
+    return { shape: p?.shape, size: p?.size, at: p?.at, color: String(p?.color).toLowerCase(), ...(p?.tilt?.some(x => x) ? { tilt: p.tilt } : {}), ...(num(p?.round, .001, 1) ? { round: p.round } : {}), ...(num(p?.glow, .01, 1) ? { glow: p.glow } : {}) };
+  });
+  if (why.length) return { why: why.slice(0, 8), made: null };
+  const B = parts.map(boxOf), seen = new Set([0]), todo = [0], gap = .05; while (todo.length) { const a = B[todo.pop()]; B.forEach((b, i) => { if (!seen.has(i) && [0, 1, 2].every(k => a[0][k] <= b[1][k] + gap && b[0][k] <= a[1][k] + gap)) { seen.add(i); todo.push(i); } }); }
+  if (seen.size < parts.length && !last) return { why: [`these parts touch nothing else and would float in the air: ${parts.map((p, i) => i).filter(i => !seen.has(i)).slice(0, 12).join(', ')}. Move them until every part touches another one`], made: null };
+  const lo = [0, 1, 2].map(k => Math.min(...B.map(b => b[0][k]))), hi = [0, 1, 2].map(k => Math.max(...B.map(b => b[1][k]))), size = hi.map((x, k) => x - lo[k]), k = Math.min(1, ...size.map((x, i) => MADE.big[on][i] / x)), mid = [(lo[0] + hi[0]) / 2, on === 'wall' ? (lo[1] + hi[1]) / 2 : lo[1], on === 'wall' ? lo[2] : (lo[2] + hi[2]) / 2], cut = x => Math.round(x * 1e4) / 1e4;
+  for (const p of parts) { p.at = p.at.map((x, i) => cut((x - mid[i]) * k)); p.size = p.size.map(x => cut(Math.max(.004, x * k))); if (p.round) p.round = cut(p.round * k); }
+  return { why: [], made: { name, on, parts } };
+}
+/* 换颜色：把零件单里的一种颜色全换成另一种 */
+const recolor = (parts, from, to) => parts.map(p => p.color === from ? { ...p, color: to } : p), HEX = /^#[0-9a-f]{6}$/;

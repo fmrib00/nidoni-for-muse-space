@@ -8,7 +8,7 @@ Rooms read this one file at most once a week to learn that there is a newer vers
 | Field | |
 |---|---|
 | `format` | always 1 |
-| `version` | the version of the package in the same release, digits and dots: `"0.16.7"` |
+| `version` | the version of the package in the same release, digits and dots: `"0.17.1"` |
 | `say` | `hans`, `hant`, `en`: in each, one to three lines of plain text, at most 200 characters a line |
 
 New fields may be added. The fields above are never renamed, removed or given another meaning. The text is only shown; the sentence for updating is part of the room, not of this file.

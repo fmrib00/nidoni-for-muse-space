@@ -27,7 +27,8 @@ function makeSound(make = () => new (globalThis.AudioContext || globalThis.webki
     load();
   }
   let trickBuf = null; const play = b => { if (!b || !on.fx || !ctx) return; const s = ctx.createBufferSource(); s.buffer = b; s.connect(node(.8, fx)); s.start(); };
-  function load() { const v = voice, lost = () => { bad++; }; purrBuf = trickBuf = null; meows = []; bad = got = 0; if (v.trick) ctx.decodeAudioData(bytes(v.trick)).then(b => { got++; if (v === voice) trickBuf = b; }).catch(lost); ctx.decodeAudioData(bytes(v.purr)).then(b => { got++; if (v !== voice) return; purrBuf = loop(b); if (want) purr(want); }).catch(lost); v.meow.forEach((m, i) => ctx.decodeAudioData(bytes(m)).then(b => { got++; if (v === voice) meows[i] = b; }).catch(lost)); }
+  const wave = (d, r = ctx.sampleRate) => { const b = ctx.createBuffer(1, d.length, r); b.getChannelData(0).set(d); return b; }, hasCall = v => v.call && Object.hasOwn(CALLS, v.call);
+  function load() { const v = voice, lost = () => { bad++; }; purrBuf = trickBuf = null; meows = []; bad = got = 0; if (v.call) { if (hasCall(v)) { meows = CALLS[v.call].map(q => wave(callWave(q, 32000), 32000)); purrBuf = wave(humWave(32000), 32000); if (want) purr(want); } return; } if (v.trick) ctx.decodeAudioData(bytes(v.trick)).then(b => { got++; if (v === voice) trickBuf = b; }).catch(lost); ctx.decodeAudioData(bytes(v.purr)).then(b => { got++; if (v !== voice) return; purrBuf = loop(b); if (want) purr(want); }).catch(lost); v.meow.forEach((m, i) => ctx.decodeAudioData(bytes(m)).then(b => { got++; if (v === voice) meows[i] = b; }).catch(lost)); }
   /* 乐器 */
   function pluck(m) { // 拨弦：Karplus-Strong
     if (strings.has(m)) return strings.get(m); const r = ctx.sampleRate, p = r / hz(m), n = Math.floor(r * 3.2), b = ctx.createBuffer(1, n, r), d = b.getChannelData(0), N = Math.floor(p), line = new Float32Array(N); let y = 0; for (let i = 0; i < N; i++) { y += ((Math.random() * 2 - 1) - y) * .38; line[i] = y; } const q = line.reduce((a, v) => a + v, 0) / N; for (let i = 0; i < N; i++) line[i] -= q;
@@ -67,6 +68,8 @@ function makeSound(make = () => new (globalThis.AudioContext || globalThis.webki
     set(o) { const was = on.music; Object.assign(on, o); if (on.music && !was) { at = 0; stale = apple && !!ctx; } if (ctx) channel(); level(.25); if (!on.fx && purring) { try { purring.s.stop(); } catch {} purring = null; } },
     /* 专属动作的声音；没有另录的就叫两声 */
     trick() { if (trickBuf) return play(trickBuf); this.meow(); setTimeout(() => this.meow(), 420); },
+    /* 试听一声，不改现在的 */
+    async hear(v) { this.wake(); if (!ctx) { setup(); level(1.5); } if (ctx.state !== 'running') await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 1500))]); if (v.call && !hasCall(v)) return; const s = ctx.createBufferSource(); s.buffer = v.call ? wave(callWave(CALLS[v.call][0], 32000), 32000) : await ctx.decodeAudioData(bytes(v.meow[0])); s.connect(node(.8, out)); s.start(); },
     pet(v) { if (v === voice) return; voice = v; if (purring) { try { purring.s.stop(); } catch {} purring = null; } if (ctx) load(); },
     scene(s, n) { night = n; if (s !== style) { style = s; bar = 0; if (ctx) { hushed = 0; level(.25); setTimeout(() => { const old = music, v = verb; music = node(0, out); verb = ctx.createConvolver(); verb.buffer = v.buffer; verb.connect(node(.5, music)); room = node(.5, verb); old.disconnect(); at = 0; hushed = 1; level(1); }, 700); } } else level(1.5); },
     sleep(off) { if (!ctx) return; channel(off); asked = 0; (off ? ctx.suspend() : ctx.resume())?.catch?.(() => {}); },

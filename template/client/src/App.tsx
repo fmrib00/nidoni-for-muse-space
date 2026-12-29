@@ -3,8 +3,12 @@
 import { useEffect, useRef } from "react";
 import { api } from "./api";
 import { css, html, room } from "./room/page.js";
+import { Widget } from "./Widget";
 
-export function App() {
+// Spaces made before widgets existed have a main.tsx that always shows App.
+export const App = () => (/[#&]hatch_view=widget\b/.test(location.hash) ? <Widget /> : <Room />);
+
+function Room() {
   const root = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     if (root.current) return;

@@ -14,7 +14,7 @@ TABLES = {"room_items": "id", "room_photos": "id", "room_facts": "key", "room_lo
 # Kept out of a backup, and left alone when one is put back: readings (they can be fetched again) and the list of
 # the storage cabinet, whose files are not in the database and NOT in a backup. What was read from the user's calendar is
 # not copied either.
-WITHOUT = {"room_facts": " where key <> 'calendar' and key not like 'voice:%' and key not like 'file:%' and key not like 'thumb:%'"}
+WITHOUT = {"room_facts": " where key not in ('pass','calendar','work','weather','face') and key not like 'voice:%' and key not like 'file:%' and key not like 'thumb:%'"}
 SKIP = {"node_modules", ".git", "dist", "build"}
 
 

@@ -1,0 +1,27 @@
+// © 2026 美好製造有限公司（WonderAgent），https://wonderagent.tw/ . SPDX-License-Identifier: Apache-2.0
+/** How a thing, a pet and a style are written. The same text is in MAKING.md, for anyone's Muse. Checked by checkWork in logic.js. */
+export const PARTS = `Every shape is a part: { "shape", "size": [a, b, c], "at": [x, y, z], "color": "#aabbcc" }, and if needed "tilt": [x, y, z] in degrees, "round": the radius of a box's edges, "glow": 0.1 to 1 if it gives light.
+x is right, y is up, z is toward the viewer; the front faces +z. "at" is the middle of the part, except for "dome", where it is the middle of its flat bottom.
+"box": size = width, height, depth. "round": the same with fully rounded ends, for cushions. "ball": width, height, depth of an egg. "dome": the upper half of a ball: width, height, depth.
+"stick": an upright round bar: size = radius at the top, height, radius at the bottom; also for plates, legs, pots. "cone": width, height, depth. "ring": a flat ring lying down: outer width, thickness of the tube, outer depth.
+Parts touch or sink a little into each other; nothing floats. Parts that lie on a surface stand out by at least 0.02, or they flicker.`;
+export const THING = `Units: the room is about 9 wide and its walls 5 high. A chair's seat is about 0.75 high, a sofa 3 wide, a table 0.9 high, the pet 1.6 high.
+"on": "floor" for furniture (at most 3.2 wide, 3.6 high, 2.6 deep), "top" for a small thing that stands on a table (at most 1.1 wide, 1.3 high), "wall" for a thing that hangs (at most 2.6 wide, 2 high, 0.7 deep; its back is z = 0). The room makes a thing that is too big smaller.
+"parts": 1 to 60 parts; 8 to 40 look best. Legs reach y = 0.`;
+export const PET = `"animal": what kind of animal it is, one common word in { "hans", "hant", "en" }, such as 大象, 大象, Elephant. The room groups the pets by it. "voice": how it calls, the closest of cat, dog, trumpet (elephant), chirp (small bird), quack (duck), squeak (rabbit, mouse), bleat (sheep), moo (cow), croak (frog), roar (bear, lion, dragon), hoot (owl), bubble (fish), soft (a gentle hum, for all others), none.
+A pet is made of named bones, and each bone carries parts. "bones": { "body": { "at": [x, y, z], "parts": [...] }, "head": { "on": "body", "at": [...], "parts": [...] }, ... }. "on" names the bone it hangs on; without it, it stands in the room. "at" is the joint, counted from the bone it hangs on; the parts of a bone are counted from that joint. "tilt" turns the bone. At most 40 bones and 120 parts in all.
+The bones stand as the pet sits, looking at +z, feet at about y = 0. Draw it about 1.6 high; the room makes every pet the same size. Any number of legs, wings, a trunk: all is allowed. Names have only letters and digits; bones that start with "leg" walk by themselves if you write no walk.
+"eyes": the bones that blink, one for each eye.
+"poses": how bones differ from sitting: "walk", "nap" (also "sit", "eat", "joy"): { "head": { "move": [x, y, z], "turn": [x, y, z] in degrees, "size": [x, y, z] as factors } }. In "nap" it lies low with its head down.
+"sway": small movements that go on by themselves: { "bone", "what": moveX, moveY, moveZ, turnX, turnY, turnZ, sizeX, sizeY or sizeZ, "by": how far, "speed": 1 slow, 9 quick, "late": a shift so that two bones do not move together, "only": "both" to bounce always upward, "when": only in this pose }. Breathing is sizeY by 0.012 at speed 2.
+"trick": one thing only this pet does, 1 to 8 seconds: { "secs", "say": { "hans", "hant", "en" }, "keys": [{ "bone", "what", "at": [[second, value], ...] }] }; begin and end at 0 (at 1 for size).
+"neck" and "crown": where a scarf and a hat go: { "on": a bone, "at": [x, y, z], "size" }. "likes": "ball": pounce, fetch or trick; "bowl": eat or trick; "stroke": joy or trick.
+"words", all optional, each in { "hans", "hant", "en" }: "eg" a name for it, "toy", "got", and lists "pat" (when stroked), "out" (what it tells after a walk), "jokes".`;
+export const STYLE = `A style changes the look of the whole room. The things the user has put there stay where they are.
+"base": the built-in style it starts from: "jiangnan" (dark wood, Chinese study), "butter" (soft, round, bright), "capsule" (white, space ship). Everything you do not write stays as in the base.
+"colors": { "day": { "back", "text", "panel", "button" }, "night": the same four }. back = around the room, panel = the sheets with text. Text on panel needs a contrast of 7, button on panel 4.5.
+"wall", "trim" (skirting, frames): one colour each. "floor": { "pattern": plain, wood, tiles, check or carpet, "color", "second" for the lines or the other tiles }.
+"paint": a new main colour for shelf, sofa, desk, lamp, plant, rug, cabinet, table, ledge.
+"pieces": your own shape instead of the base's, { "sofa": { "parts": [...] } }, each piece standing at x = 0, z = 0, on y = 0, facing +z: sofa at most 3.3 wide, 1.5 high, 1.35 deep, seat at about 0.6; lamp 1.1, 3.7, 1.1; plant 1.3, 2.6, 1.2; rug 3.6, 0.06, 3.6; table exactly 0.66 high, at most 1.17 wide and deep, flat on top; cabinet exactly 0.96 high, at most 1.36 wide, 0.66 deep, flat on top. The desk and the shelf keep their shape, because the box and the books stand on them.
+"labels": names for shelf, desk, wall, board, box, sofa, each in { "hans", "hant", "en" }, at most 6 characters.
+Wall, floor and furniture should be easy to tell apart; 3 or 4 colours that go together are enough.`;

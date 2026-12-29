@@ -6,6 +6,8 @@
 - 猫的叫声和呼噜声：Kerzoven，[Cat Purr & Meow](https://opengameart.org/content/cat-purr-meow)，CC0，剪短、降噪、调过音量。小狗的叫声：Brandon Morris，[Dog barking (mono)](https://opengameart.org/content/dog-barking-mono)，那一页写明 CC0 或 OGA-BY 3.0，我们按 CC0 使用，剪开、调高、去掉低频；小狗的喘气声是我们自己合成的。背景音乐和翻书声由 `web/sound.js` 现算，是本项目自己写的。
 - 英文书：伊索寓言（George Fyler Townsend 英译）与莎士比亚十四行诗，都已过著作权保护期，文字取自 Project Gutenberg 第 21 号与第 1041 号电子书。
 
+- 天气资料：[MET Norway](https://api.met.no/)，CC BY 4.0，文字和画面由我们改写。城市的位置对照过 [GeoNames](https://www.geonames.org/)，CC BY 4.0。
+
 ## MIT 授权的原文
 
 three.js（© 2010-2023 three.js authors）和 chinese-poetry（© 2016 JackeyGao）按以下条款提供：

@@ -141,6 +141,27 @@ def closed(space):
     return f.is_file() and re.search(r"""^const SHOP(: string)? = (""|'');?""", f.read_text(encoding="utf8"), re.M) is not None
 
 
+def widget(space):
+    """Lets the phone offer the room as a widget: two entries in space.json, and everything else in it stays."""
+    f = space / "space.json"
+    ask = 'For the home screen widget add "widget" to "targets" in space.json and to "widgets" { "id": "room", "name": "Nidoni", "refreshMinutes": 30 }. The room works without it.'
+    try:
+        book = json.loads(f.read_text(encoding="utf8"))
+        targets, list_ = book["targets"], book.setdefault("widgets", [])
+        if not isinstance(targets, list) or not isinstance(list_, list):
+            return [ask]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return [ask]
+    if "widget" in targets and any(isinstance(w, dict) and w.get("id") == "room" for w in list_):
+        return []
+    if "widget" not in targets:
+        targets.append("widget")
+    if not any(isinstance(w, dict) and w.get("id") == "room" for w in list_):
+        list_.append({"id": "room", "name": "Nidoni", "refreshMinutes": 30})
+    f.write_text(json.dumps(book, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
+    return ["Added the home screen widget to space.json."]
+
+
 def main(mode, space, database=None):
     if not SRC.is_dir():
         sys.exit("This is the copy kept in the space. It can find rooms and switch redeeming; to install or update, use the full package. Nothing was changed.")
@@ -180,6 +201,7 @@ def main(mode, space, database=None):
             to.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f, to)
             n += 1
+    notes += widget(space)
     folder.mkdir(exist_ok=True)
     if any("`room_items`" in p.read_text(encoding="utf8") for p in folder.glob("*.sql")):
         notes.append("The room's tables were already there; no migration added.")

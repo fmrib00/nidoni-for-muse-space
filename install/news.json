@@ -1,15 +1,21 @@
 {
  "format": 1,
- "version": "0.16.7",
+ "version": "0.17.1",
  "say": {
   "hans": [
-   "第一个公开的版本。"
+   "能自己做了：说一句话，你的 Muse 就帮你画出新的宠物、家具，或整间房的风格。",
+   "隔壁多了一间房，墙上的工作板写着你的 Muse 在忙什么；窗外可以换成你那里的真天气。",
+   "房间能放到手机桌面；兑换码直接贴进菜单上方的框里；想要什么功能，到许愿池写给我们。"
   ],
   "hant": [
-   "第一個公開的版本。"
+   "能自己做了：說一句話，你的 Muse 就幫你畫出新的寵物、家具，或整間房的風格。",
+   "隔壁多了一間房，牆上的工作板寫著你的 Muse 在忙什麼；窗外可以換成你那裡的真天氣。",
+   "房間能放到手機桌面；兌換碼直接貼進選單上方的框裡；想要什麼功能，到許願池寫給我們。"
   ],
   "en": [
-   "The first public version."
+   "Make your own: say it in a sentence, and your Muse draws a new pet, a piece of furniture or a style for the whole room.",
+   "There is a second room next door, with a board that shows what your Muse is doing. The window can follow the real weather.",
+   "The room fits on your home screen, redeem codes go straight into the box above the menu, and wishes go to the wishing well."
   ]
  }
 }
